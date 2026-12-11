@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "orders": [
+    {
+      "id": "63f1116c-56cb-4ee2-acb5-2a226b17868c",
+      "orderCode": "KOFI-EKJX",
+      "status": "received",
+      "customerName": "asf",
+      "pickupWindow": "In 1 hour",
+      "items": [
+        {
+          "itemId": "cold-yuzu-espresso-tonic",
+          "slug": "yuzu-espresso-tonic",
+          "name": "Yuzu Espresso Tonic",
+          "quantity": 1,
+          "unitPrice": 7.25,
+          "lineTotal": 7.25,
+          "sizeLabel": "14 oz"
+        }
+      ],
+      "subtotal": 7.25,
+      "taxRate": 0.08,
+      "tax": 0.58,
+      "total": 7.83,
+      "createdAt": "2026-12-10T02:37:44.023Z",
+      "customerEmail": "wadff@gmail.com",
+      "notes": "dwa"
+    }
+  ],
+  "inquiries": []
+}

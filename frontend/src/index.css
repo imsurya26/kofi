@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+:root,
+[data-theme="light"] {
+  --kofi-bg: #f6f1e9;
+  --kofi-surface: #ede4d6;
+  --kofi-surface-elevated: #fbf8f2;
+  --kofi-ink: #1c1510;
+  --kofi-ink-muted: #594a3f;
+  --kofi-ink-subtle: #68594d;
+  --kofi-border: rgba(28, 21, 16, 0.12);
+  --kofi-border-strong: rgba(28, 21, 16, 0.24);
+  --kofi-accent: #925024;
+  --kofi-accent-contrast: #fbf8f2;
+  --kofi-accent-soft: #c58b52;
+  --kofi-sage: #4a6349;
+  --kofi-spotlight: rgba(146, 80, 36, 0.13);
+  --kofi-hero-scrim: rgba(19, 14, 11, 0.48);
+  --tc-shadow-color: rgba(28, 21, 16, 0.28);
+  --tc-rim-color: rgba(28, 21, 16, 0.12);
+  --tc-rim-light: rgba(255, 255, 255, 0.45);
+  color-scheme: light;
+}
+
+[data-theme="dark"],
+.dark {
+  --kofi-bg: #130e0b;
+  --kofi-surface: #1b1410;
+  --kofi-surface-elevated: #231a15;
+  --kofi-ink: #f4ece1;
+  --kofi-ink-muted: #c5b5a4;
+  --kofi-ink-subtle: #968474;
+  --kofi-border: rgba(244, 236, 225, 0.13);
+  --kofi-border-strong: rgba(244, 236, 225, 0.25);
+  --kofi-accent: #d69b63;
+  --kofi-accent-contrast: #17110d;
+  --kofi-accent-soft: #e6bd90;
+  --kofi-sage: #80a07d;
+  --kofi-spotlight: rgba(214, 155, 99, 0.18);
+  --kofi-hero-scrim: rgba(10, 7, 5, 0.56);
+  --tc-shadow-color: rgba(0, 0, 0, 0.6);
+  --tc-rim-color: rgba(244, 236, 225, 0.12);
+  --tc-rim-light: rgba(244, 236, 225, 0.18);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    overflow-x: clip;
+    background-color: var(--kofi-bg);
+    color: var(--kofi-ink);
+    font-family: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--kofi-bg);
+    color: var(--kofi-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 260ms ease, color 260ms ease;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  }
+
+  .font-mono-tech {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  ::selection {
+    background-color: var(--kofi-accent);
+    color: var(--kofi-accent-contrast);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--kofi-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Magic UI Marquee Animations */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+
+@keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+  }
+}
+
+@keyframes marquee-reverse {
+  from {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes marquee-vertical-reverse {
+  from {
+    transform: translateY(calc(-100% - var(--gap)));
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee var(--duration, 40s) linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marquee-reverse var(--duration, 40s) linear infinite;
+}
+
+.animate-marquee-vertical {
+  animation: marquee-vertical var(--duration, 40s) linear infinite;
+}
+
+.animate-marquee-vertical-reverse {
+  animation: marquee-vertical-reverse var(--duration, 40s) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-marquee-vertical,
+  .animate-marquee-vertical-reverse {
+    animation: none !important;
+    transform: none !important;
+  }
+}
